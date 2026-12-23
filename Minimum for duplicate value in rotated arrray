@@ -1,0 +1,57 @@
+// to find minimum in an rotated array - 2 // duplicate values ke liye
+// JAB BHI DUPLICATE VALUE SUNAYE DE USE CONDITION OF START == MID AND MID == END WALI 
+
+
+class Solution {
+    public int findMin(int[] arr) {
+        int ans = Integer.MAX_VALUE;
+        int start = 0;
+        int end = arr.length - 1;
+        while(start<= end){
+            int mid = start + (end - start)/2;
+            if(arr[start] == arr[mid] && arr[mid] == arr[end]){
+                                if(arr[start] < ans){
+                                    ans = arr[start];
+                }
+                start++;
+                end--;
+                continue;
+            }
+
+            else if(arr[start] == arr[mid]){
+                                if(arr[start] < ans){
+                                    ans = arr[start];
+                }
+                start++;
+                continue;
+            }
+            else if(arr[end] == arr[mid]){
+                 if(arr[mid] <= ans){
+                    ans = arr[mid];
+                }
+                end--;
+                continue;
+            }
+            if(arr[start] < arr[end]){
+                if(arr[start] < ans){
+                    ans = arr[start];
+                }
+                break;
+            }
+            if(arr[start] < arr[mid]){
+                if(arr[start] < ans){
+                    ans = arr[start];
+                }
+                start = mid + 1;
+            }
+            else{
+                if(arr[mid] < ans){
+                    ans = arr[mid];
+                }
+                end = mid - 1;
+            }
+        }
+        return ans;
+}
+}
+
