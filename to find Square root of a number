@@ -12,12 +12,13 @@ class Solution {
             if((long)mid * mid > x){
                 end = mid - 1;
             }
-            else {
+            else { // sab se badi baat ki equal to ki condition bhi isi mai include ho jaati hai tu yeh bhul jata hai 
                 ans = mid;
                 start = mid +1;
             }
         }
-        return ans;
+        return ans;// iski jagah we can write end also writtenm in my copy since hamesha end uss answer pe baitha hoga according to this question but kabhi 
+        kabar kuch question mai start ya end mai se koi bhi ho sakta hai like remember in ceiling and floor wale question ji 
         
     }
 }
