@@ -1,0 +1,23 @@
+class Solution {
+    public int mySqrt(int x) {
+        if(x == 0|| x ==1){
+            return x;
+        }
+
+        int ans = 1;
+        int start = 1; // bcz ki agar hame 2 de rakha hai then uska toh best possible  answer 1 hi hoga na 
+        int end = x;
+        while(start <= end){
+            int mid = start + (end - start)/2;
+            if((long)mid * mid > x){
+                end = mid - 1;
+            }
+            else {
+                ans = mid;
+                start = mid +1;
+            }
+        }
+        return ans;
+        
+    }
+}
