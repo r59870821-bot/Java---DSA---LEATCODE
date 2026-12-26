@@ -1,0 +1,31 @@
+class Solution {
+    public int minEatingSpeed(int[] piles, int h) {
+        int max = Integer.MIN_VALUE;
+        for(int i = 0; i<= piles.length - 1; i++){
+            if(max < piles[i]){
+                max = piles[i];
+            }
+        }
+        // ab max find karke we would get the range ki kaha se kaha tak we need to find the k for the element or we got start and end
+        int ans = Integer.MAX_VALUE;
+        int start = 1;
+        int end = max;
+        while(start <= end){
+            int mid = start + (end - start)/2;
+            long hours = 0;
+            
+            for(int i = 0; i <= piles.length - 1;i++){
+             hours += (piles[i] + (long)mid - 1)/mid;
+            }
+            if(hours <= h){
+
+                end = mid - 1;
+
+            }
+            else{
+                start  = mid + 1;
+            }
+        }
+        return start;
+    }
+}
